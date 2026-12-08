@@ -19,5 +19,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // with contributions, and its score math is the differentiator.
 const FORMULA =
   "06:00 UTC daily. 1) Pull: Helius webhooks (wallet flows), Birdeye (price/vol), Jupiter (liquidity), DexScreener (new pairs), LunarCrush (sentiment). 2) Score each token 0-10: +3 volume >3x 1h average, +2 whale inflow >$50k, +2 new pair with locked liquidity, -3 unlock within 7 days. 3) Alert Telegram only if score >=7: one thread per token, 4h cooldown, 21:00 UTC digest of scores 4-6. 4) Guard: Helius 429 -> exponential backoff, 3 retries; missing feed -> last-good cache + loud STALE tag; cost cap $5/day; kill-switch after 3 failed runs.";
+if (FORMULA.length < 1 || FORMULA.length > 600) {
+  throw new Error(`formula must be 1-600 chars, got ${FORMULA.length}`);
+}
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", FORMULA, "utf8");
+console.log(`wrote /output/entry.txt (${FORMULA.length} chars)`);
